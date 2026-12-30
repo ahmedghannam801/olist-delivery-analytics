@@ -1,0 +1,53 @@
+// =====================================================================
+// Olist delivery model - DAX measures
+// =====================================================================
+
+// ---------- Display folder: 01 Volume ---------------------------------
+Orders = COUNTROWS ( FactOrder )
+Order Value = SUM ( FactOrder[PaymentValue] )
+Average Order Value = DIVIDE ( [Order Value], [Orders] )
+Items Sold = COUNTROWS ( FactOrderItem )
+Average Basket Items = DIVIDE ( [Items Sold], [Orders] )
+
+// ---------- Display folder: 02 Delivery -------------------------------
+Delivered Orders = CALCULATE ( [Orders], NOT ISBLANK ( FactOrder[DeliveryDays] ) )
+Average Delivery Days = AVERAGE ( FactOrder[DeliveryDays] )
+Median Delivery Days = MEDIAN ( FactOrder[DeliveryDays] )
+P90 Delivery Days = PERCENTILE.INC ( FactOrder[DeliveryDays], 0.9 )
+Late Orders = CALCULATE ( [Orders], FactOrder[LateFlag] = 1 )
+Late Rate = DIVIDE ( [Late Orders], [Delivered Orders] )
+Average Promised Days = AVERAGE ( FactOrder[EstimateDays] )
+Delivery Buffer Days = [Average Promised Days] - [Average Delivery Days]
+Late Rate vs Portfolio = [Late Rate] - CALCULATE ( [Late Rate], ALL ( DimCustomer ) )
+
+// ---------- Display folder: 03 Satisfaction ---------------------------
+Average Review = AVERAGE ( FactOrder[ReviewScore] )
+Review Count = COUNTROWS ( FILTER ( FactOrder, NOT ISBLANK ( FactOrder[ReviewScore] ) ) )
+Low Score Orders = CALCULATE ( [Orders], FactOrder[ReviewScore] <= 2 )
+Low Score Rate = DIVIDE ( [Low Score Orders], [Review Count] )
+Five Star Rate = DIVIDE ( CALCULATE ( [Orders], FactOrder[ReviewScore] = 5 ), [Review Count] )
+Review - On Time = CALCULATE ( [Average Review], FactOrder[LateFlag] = 0 )
+Review - Late = CALCULATE ( [Average Review], FactOrder[LateFlag] = 1 )
+Review Cost of Lateness = [Review - On Time] - [Review - Late ]
+
+// ---------- Display folder: 04 Freight and mix ------------------------
+Freight Value = SUM ( FactOrderItem[freight_value] )
+Item Value = SUM ( FactOrderItem[price] )
+Freight % of Price = DIVIDE ( [Freight Value], [Item Value] )
+Average Freight per Line = DIVIDE ( [Freight Value], [Items Sold] )
+
+// ---------- Display folder: 05 Time intelligence ----------------------
+// DimDate must be marked as the date table.
+Orders MTD = TOTALMTD ( [Orders], DimDate[Date] )
+Orders YTD = TOTALYTD ( [Orders], DimDate[Date] )
+Orders Same Period Last Year = CALCULATE ( [Orders], SAMEPERIODLASTYEAR ( DimDate[Date] ) )
+Orders YoY % = DIVIDE ( [Orders] - [Orders Same Period Last Year], [Orders Same Period Last Year] )
+Orders Rolling 3M = CALCULATE ( [Orders], DATESINPERIOD ( DimDate[Date], MAX ( DimDate[Date] ), -3, MONTH ) )
+Late Rate Previous Month = CALCULATE ( [Late Rate], DATEADD ( DimDate[Date], -1, MONTH ) )
+Late Rate Change MoM (pp) = ( [Late Rate] - [Late Rate Previous Month] ) * 100
+
+// ---------- Display folder: 06 Presentation ---------------------------
+KPI Late Rate = FORMAT ( [Late Rate], "0.0%" )
+KPI Review = FORMAT ( [Average Review], "0.00" ) & " / 5"
+Traffic Light Late Rate = SWITCH ( TRUE (), [Late Rate] >= 0.12, "Red", [Late Rate] >= 0.08, "Amber", "Green" )
+Page Title = "Delivery performance - " & SELECTEDVALUE ( DimDate[Year], "all periods" )

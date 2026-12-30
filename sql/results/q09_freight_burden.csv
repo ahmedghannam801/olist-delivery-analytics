@@ -1,0 +1,5 @@
+customer_region,order_lines,freight_pct_of_price,avg_freight_brl
+Northeast,10409,21.7,32.21
+North/Central-West,8677,19.0,26.35
+South,16151,17.6,21.24
+Southeast,77413,15.1,17.37

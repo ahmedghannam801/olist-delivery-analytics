@@ -1,0 +1,4 @@
+segment,customers,orders,avg_review,avg_order_value
+1 order,93099,93099.0,4.08,161.82
+2 orders,2745,5490.0,4.1,147.42
+3+ orders,252,852.0,4.27,160.23

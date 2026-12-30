@@ -1,0 +1,5 @@
+customer_region,delivered_orders,promised_days,actual_days,buffer_days,late_pct
+Northeast,9044,31.3,19.9,11.3,14.33
+North/Central-West,7420,29.9,16.8,13.1,8.41
+Southeast,66198,22.2,10.7,11.6,7.45
+South,13814,27.1,14.0,13.1,7.05

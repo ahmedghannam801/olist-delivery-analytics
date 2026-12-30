@@ -1,0 +1,4 @@
+delivery_outcome,orders,avg_review,five_star_pct,one_two_star_pct
+late,7662,2.57,22.2,54.0
+not delivered,2843,1.75,9.1,78.1
+on time,88168,4.29,62.4,9.2

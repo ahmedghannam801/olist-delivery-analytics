@@ -1,0 +1,7 @@
+payment_type,orders,avg_order_value,avg_installments,avg_review,late_pct
+credit_card,74975,167.29,3.6,4.09,7.96
+boleto,19784,145.03,1.0,4.09,8.88
+voucher,3151,120.29,1.1,4.0,7.02
+debit_card,1527,142.72,1.0,4.17,7.96
+not_defined,3,0.0,1.0,1.67,
+unknown,1,0.0,1.0,1.0,100.0
