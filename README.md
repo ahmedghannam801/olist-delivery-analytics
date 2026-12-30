@@ -1,6 +1,6 @@
 <!-- header -->
 <p align="center">
-  <a href="https://olist-delivery-analytics.surge.sh"><img alt="Live report" src="https://img.shields.io/badge/live%20report-olist-delivery-analytics.surge.sh-2ea44f?style=flat-square"></a>
+  <a href="https://olist-delivery-analytics.surge.sh"><img alt="Live report" src="https://img.shields.io/badge/-live%20report-2ea44f?style=flat-square"></a>
   <img alt="Python 3" src="https://img.shields.io/badge/Python%203-3776AB?style=flat-square&logo=python&logoColor=white"> <img alt="SQL · DuckDB" src="https://img.shields.io/badge/SQL%20·%20DuckDB-FFF000?style=flat-square&logo=duckdb&logoColor=black"> <img alt="Power BI" src="https://img.shields.io/badge/Power%20BI-F2C811?style=flat-square&logo=powerbi&logoColor=white"> <img alt="99,441 orders" src="https://img.shields.io/badge/99%2C441%20orders-4B8BBE?style=flat-square">
 </p>
 
